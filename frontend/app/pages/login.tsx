@@ -39,7 +39,6 @@ export default function Login({ setIsLogged }: LoginProps) {
       }
 
       setMessage(loginErrors[data.code] || data.error || 'Erro desconhecido')
-
     } catch {
       setMessage('Erro de conexão com o servidor')
     } finally {
@@ -48,54 +47,79 @@ export default function Login({ setIsLogged }: LoginProps) {
   }
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-gray-100 to-gray-200">
+    <div className="min-h-screen flex flex-col justify-center px-6 py-12 lg:px-8 bg-gray-900">
+      
+      <div className="sm:mx-auto sm:w-full sm:max-w-sm text-center">
+        <img
+          src="https://tailwindcss.com/plus-assets/img/logos/mark.svg?color=indigo&shade=500"
+          alt="logo"
+          className="mx-auto h-10 w-auto"
+        />
 
-      <div className="w-full max-w-md bg-white/70 backdrop-blur-xl border border-gray-200 rounded-2xl shadow-xl p-8 space-y-6">
+        <h2 className="mt-10 text-2xl font-bold tracking-tight text-white">
+          Sign in to your account
+        </h2>
+      </div>
 
-        <div className="text-center">
-          <h1 className="text-2xl font-semibold text-gray-800">
-            Bem-vindo de volta
-          </h1>
-          <p className="text-sm text-gray-500">
-            Acesse sua conta
-          </p>
-        </div>
+      <div className="mt-10 sm:mx-auto sm:w-full sm:max-w-sm">
+        
+        <div className="space-y-6">
 
-        <div className="space-y-4">
+          <div>
+            <label className="block text-sm font-medium text-gray-100">
+              Email address
+            </label>
+            <input
+              type="email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              className="mt-2 block w-full rounded-md bg-white/5 px-3 py-2 text-white outline outline-1 outline-white/10 placeholder:text-gray-500 focus:outline-indigo-500"
+            />
+          </div>
 
-          <input
-            className="w-full px-4 py-2.5 rounded-lg border border-gray-200 focus:ring-2 focus:ring-gray-300 outline-none"
-            placeholder="Email"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-          />
+          <div>
+            <div className="flex items-center justify-between">
+              <label className="block text-sm font-medium text-gray-100">
+                Password
+              </label>
+              <a href="#" className="text-sm font-semibold text-indigo-400 hover:text-indigo-300">
+                Forgot password
+              </a>
+            </div>
 
-          <input
-            className="w-full px-4 py-2.5 rounded-lg border border-gray-200 focus:ring-2 focus:ring-gray-300 outline-none"
-            type="password"
-            placeholder="Senha"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-          />
+            <input
+              type="password"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              className="mt-2 block w-full rounded-md bg-white/5 px-3 py-2 text-white outline outline-1 outline-white/10 placeholder:text-gray-500 focus:outline-indigo-500"
+            />
+          </div>
 
           <button
             onClick={handleLogin}
             disabled={loading}
-            className="w-full py-2.5 rounded-lg bg-gray-900 text-white hover:bg-gray-800 transition disabled:opacity-60"
+            className="w-full rounded-md bg-indigo-500 px-3 py-2 text-sm font-semibold text-white hover:bg-indigo-400 disabled:opacity-60"
           >
-            {loading ? 'Entrando...' : 'Entrar'}
+            {loading ? 'Entrando' : 'Sign in'}
           </button>
 
         </div>
 
-        {message && (
-          <p className="text-center text-sm text-red-500">
+        {/* bloco fixo para evitar "pulo" do layout */}
+        <div className="mt-6 min-h-[24px] flex items-center justify-center">
+          <p className="text-center text-sm text-red-400">
             {message}
           </p>
-        )}
+        </div>
+
+        <p className="mt-10 text-center text-sm text-gray-400">
+          Not a member
+          <a href="#" className="ml-1 font-semibold text-indigo-400 hover:text-indigo-300">
+            Start free trial
+          </a>
+        </p>
 
       </div>
-
     </div>
   )
 }
